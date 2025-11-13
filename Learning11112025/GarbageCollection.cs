@@ -18,12 +18,12 @@ namespace Learning11112025
             if (!System.IO.File.Exists("C:\\example.txt"))
             {
                 System.IO.File.Create("C:\\example.txt").Dispose();
-            }
+            } // file.Dispose() is called automatically here
 
             using (var file = new StreamWriter("C:\\example.txt"))
             {
                 file.WriteLine("Hello, world!");
-            }
+            } // file.Dispose() is called automatically here
         }
 
         public void FileCreateAndWriteTryCatchFinallyBlock()
@@ -32,22 +32,19 @@ namespace Learning11112025
             try
             {
                 file = new FileStream("data.txt", FileMode.Open);
-                // Do something with the file
+                // Use the file
             }
-            catch (FileNotFoundException ex)
+            catch (IOException ex)
             {
-                Console.WriteLine("File not found: " + ex.Message);
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("General error: " + ex.Message);
+                Console.WriteLine(ex.Message);
             }
             finally
             {
+                // Always runs — even if an exception occurs
                 if (file != null)
-                    file.Dispose(); // Cleanup
-                Console.WriteLine("Finally block executed.");
+                    file.Close();
             }
         }
+
     }
 }

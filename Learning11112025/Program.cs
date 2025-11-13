@@ -101,3 +101,18 @@ struct store value in stack
 
 
 #endregion
+
+#region Recersive Function
+
+int f = Recursive_Function.factorial(5);
+
+Console.WriteLine("factorial of {0} is {1}", 5, f);
+
+#endregion
+
+#region Problem Statement
+
+
+ProblemStatement1.createPryamid(5);
+
+#endregion
