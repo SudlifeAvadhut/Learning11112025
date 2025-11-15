@@ -112,6 +112,15 @@ Console.WriteLine("factorial of {0} is {1}", 5, f);
 
 #region Problem Statement
 
+ProblemStatement1.PrintMatrix3X3(3);
+
+int result = ProblemStatement1.RecursiveDigitProduct(123);
+
+
+
+ result = ProblemStatement1.SumOfDigitsThroughRecursion(1234);
+
+Console.WriteLine("Sum of digit : {0}", result);
 
 ProblemStatement1.createPryamid(5);
 

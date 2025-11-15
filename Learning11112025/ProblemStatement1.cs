@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Learning11112025
 {
@@ -232,5 +233,74 @@ namespace Learning11112025
             }
         }
 
+        public static int SumOfDigitsThroughRecursion(int n)
+        {
+            if (n == 0)
+                return 0;
+
+            return (n % 10) + SumOfDigitsThroughRecursion(n / 10);
+            
+
+        }
+
+        public static bool CheckArmstrongNumber(int n)
+        {
+            int sum = 0;
+            int originalNumber = n;
+            while ( n > 0)
+            {
+                int digit = n % 10;
+                sum += digit * digit * digit;
+                n = n / 10;
+            }
+            if(originalNumber == n)
+                return true;
+            return false;
+        }
+
+        public static int RecursiveDigitProduct(int n)
+        {
+            if( n  == 0)
+            {
+                return 1;
+            }
+            return (n % 10) * RecursiveDigitProduct(n / 10);
+        }
+
+
+        public static void PrintMatrix3X3(int n)
+        {
+            for(int i= 1;i<= n;i++)
+            {
+                for(int j = 1;j<= n;j++)
+                {
+                    if (i == j)
+                    {
+                        Console.Write("1 ");
+                    }
+                    else
+                    {
+                        Console.Write("0 ");
+                    }
+                }
+                Console.WriteLine();
+            }
+        }
+
+        public static bool checkPerfectNumberOrNot(int n)
+        {
+            int sum = 0;
+            for(int i = 1; i<=n/2;i++)
+            {
+                if (n % i == 0)
+                {
+                    sum += i;
+                }
+            }
+
+            if(sum == n)
+                return true;
+            return false;
+        }
     }
 }
